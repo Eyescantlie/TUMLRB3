@@ -589,7 +589,6 @@ if(document.readyState==='complete')ready();else window.addEventListener('load',
 <div class="ok2"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="M29 29l26 26M55 29L29 55"/></svg></div>
 <h2 id="ovt">Report received</h2>
 <p>Thank you for speaking up. Keep this reference number to check on your report. We’ll reply to your email within 5 minutes.</p>
-<!-- Put your live support link in the href below (for example https://your-support-link) -->
 <a class="back" id="support" href="#" role="button">Contact Live Support Now</a>
 </div>
 </div>
@@ -650,7 +649,8 @@ var body=u.indexOf('hooks.slack.com')>-1?JSON.stringify({text:txt}):JSON.stringi
 return fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:body})}
 function openOv(){var o=$('ov'),b=$('sbtn').getBoundingClientRect();o.style.setProperty('--ox',(b.left+b.width/2)+'px');o.style.setProperty('--oy',(b.top+b.height/2)+'px');h.classList.add('lock');o.classList.add('show');o.setAttribute('aria-hidden','false');setTimeout(function(){$('support').focus()},800)}
 function closeOv(){$('ov').classList.remove('show');$('ov').setAttribute('aria-hidden','true');h.classList.remove('lock');$('sbtn').focus()}
-$('support').addEventListener('click',function(e){if(this.getAttribute('href')==='#')e.preventDefault()});
+function openChat(){var T=window.Tawk_API;if(!T)return;var go=function(){try{if(T.showWidget)T.showWidget();T.maximize()}catch(x){}};if(typeof T.maximize==='function')go();else{var prev=T.onLoad;T.onLoad=function(){if(typeof prev==='function')prev();go()}}}
+$('support').addEventListener('click',function(e){e.preventDefault();closeOv();setTimeout(openChat,600)});
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('ov').classList.contains('show'))closeOv()});
 $('copy').onclick=function(){var b=this,v=$('refno').textContent;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){b.textContent='Copied'},function(){b.textContent='Select and copy'});setTimeout(function(){b.textContent='Copy'},1800)};
 $('again').onclick=function(){rf.reset();$('rdone').hidden=true;rf.hidden=false};
